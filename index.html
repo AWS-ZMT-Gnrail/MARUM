@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>شُعلة القوى — الملخص الحراق | توقيع مريوم ♡</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#reader-stage">انتقل إلى محتوى الكتاب</a>
+
+  <div id="app" class="app-shell" data-view-mode="single" data-theme="light">
+    <!-- Top Header / Toolbar -->
+    <header class="topbar" aria-label="شريط أدوات الكتاب الرقمي">
+      <div class="topbar-group topbar-brand">
+        <button
+          id="toggle-sidebar-btn"
+          class="icon-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="sidebar-drawer"
+          title="فتح أو إغلاق الفهرس والمصغرات (I)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="btn-label">الفهرس</span>
+        </button>
+
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1 class="book-title">شُعلة القوى — الملخص الحراق</h1>
+            <span class="signature-pill" title="إعداد وتوقيع مريوم">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="sig-heart">
+                <path d="M12 20.5s-7-4.4-9.2-8.4C1.2 9 2.7 5.2 6.4 4.6c2.1-.3 4.2.7 5.6 2.5 1.4-1.8 3.5-2.8 5.6-2.5 3.7.6 5.2 4.4 3.6 7.5-2.2 4-9.2 8.4-9.2 8.4Z" fill="currentColor"/>
+              </svg>
+              <span>توقيع: مريوم</span>
+            </span>
+          </div>
+          <p id="current-chapter-badge" class="chapter-subtitle">الباب الأول: مقدمة في إلكترونيات القوى</p>
+        </div>
+      </div>
+
+      <!-- Reading Mode Switcher -->
+      <div class="topbar-group view-switcher" role="group" aria-label="وضع عرض الصفحات">
+        <button type="button" class="mode-btn is-active" data-mode="single" aria-pressed="true" title="عرض صفحة واحدة بتصميم الكتاب (1)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <rect x="6" y="3" width="12" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>صفحة</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="spread" aria-pressed="false" title="عرض صفحتين متقابلتين كالكتاب المفتوح (2)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H12v16H4.5A1.5 1.5 0 0 1 3 18.5v-13ZM12 4h7.5A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12V4Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>صفحتان</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="vertical" aria-pressed="false" title="عرض جميع الصفحات بالتمرير العمودي المتواصل (3)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <rect x="6" y="2.5" width="12" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="6" y="13.5" width="12" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>عمودي</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="grid" aria-pressed="false" title="عرض شبكة المصغرات (4)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <rect x="4" y="4" width="6.5" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="4" width="6.5" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="4" y="13" width="6.5" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="13.5" y="13" width="6.5" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>الشبكة</span>
+        </button>
+      </div>
+
+      <!-- Zoom, Bookmark, Theme & Export Actions -->
+      <div class="topbar-group topbar-actions">
+        <div class="zoom-controls" aria-label="التحكم في التكبير">
+          <button id="zoom-out-btn" class="icon-btn compact" type="button" title="تصغير (-)" aria-label="تصغير">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button id="zoom-reset-btn" class="zoom-readout" type="button" title="إعادة ضبط الملاءمة (0)" aria-label="إعادة ضبط التكبير">100%</button>
+          <button id="zoom-in-btn" class="icon-btn compact" type="button" title="تكبير (+)" aria-label="تكبير">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <button id="bookmark-btn" class="icon-btn compact" type="button" aria-pressed="false" title="إضافة/إزالة إشارة مرجعية للصفحة الحالية (B)" aria-label="إشارة مرجعية">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <path d="M6 4h12a1 1 0 0 1 1 1v15.5l-7-4-7 4V5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button id="theme-btn" class="icon-btn compact" type="button" aria-pressed="false" title="تبديل الوضع الليلي / النهاري (D)" aria-label="تبديل المظهر">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon icon-moon">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.7 6.7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button id="help-btn" class="icon-btn compact" type="button" title="اختصارات لوحة المفاتيح ومعلومات الترقيم (?)" aria-label="مساعدة">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M9.5 9.5a2.5 2.5 0 0 1 4.9.8c0 1.6-2.4 2-2.4 3.4M12 17h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button id="open-export-btn" class="primary-btn" type="button" title="تصدير الصفحات كملف PDF عالي الجودة">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <path d="M12 3v11m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>تصدير PDF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Collapsible Sidebar Drawer -->
+      <aside id="sidebar-drawer" class="sidebar" aria-label="الفهرس والمصغرات" hidden>
+        <div class="sidebar-header">
+          <div class="sidebar-tabs" role="tablist" aria-label="أقسام الشريط الجانبي">
+            <button id="tab-toc" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-toc">الفهرس</button>
+            <button id="tab-thumbs" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-thumbs">المصغّرات</button>
+          </div>
+          <button id="close-sidebar-btn" class="icon-btn compact" type="button" aria-label="إغلاق الشريط الجانبي">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+              <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-search-wrap">
+          <input
+            id="toc-search"
+            class="search-input"
+            type="search"
+            placeholder="ابحث عن درس أو رقم صفحة..."
+            aria-label="ابحث في الفهرس أو برقم الصفحة"
+          >
+        </div>
+
+        <div id="bookmarks-bar" class="bookmarks-bar" hidden>
+          <div class="bookmarks-title">العلامات المرجعية</div>
+          <div id="bookmarks-list" class="bookmarks-chips"></div>
+        </div>
+
+        <div id="panel-toc" class="sidebar-panel" role="tabpanel" aria-labelledby="tab-toc">
+          <nav id="toc-list" class="toc-list" aria-label="فهرس الأبواب والدروس"></nav>
+        </div>
+
+        <div id="panel-thumbs" class="sidebar-panel" role="tabpanel" aria-labelledby="tab-thumbs" hidden>
+          <div id="sidebar-thumbs-grid" class="sidebar-thumbs-grid"></div>
+        </div>
+
+        <div class="sidebar-note">
+          <div class="sidebar-signature-seal">
+            <span class="sig-flourish">بأنامل وتوقيع</span>
+            <span class="sig-name">مريوم ♡</span>
+          </div>
+          <p id="missing-note-text"></p>
+        </div>
+      </aside>
+
+      <!-- Book Reading Stage -->
+      <main id="reader-stage" class="reader-stage" tabindex="-1">
+        <!-- Single & Spread Book Surface -->
+        <div id="book-viewport" class="book-viewport">
+          <!-- Next / Prev Edge Navigation Buttons (RTL: Next is Left, Prev is Right) -->
+          <button
+            id="nav-prev-float"
+            class="edge-nav-btn edge-prev"
+            type="button"
+            aria-label="الصفحة السابقة"
+            title="الصفحة السابقة (سهم يمين)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+              <path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div id="book-spread-container" class="book-spread-container" aria-live="polite">
+            <!-- Dynamically populated with 1 or 2 portrait book pages -->
+          </div>
+
+          <button
+            id="nav-next-float"
+            class="edge-nav-btn edge-next"
+            type="button"
+            aria-label="الصفحة التالية"
+            title="الصفحة التالية (سهم يسار)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+              <path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Continuous Vertical Book Stack -->
+        <div id="vertical-container" class="vertical-container" hidden></div>
+
+        <!-- Thumbnail Overview Grid -->
+        <div id="grid-container" class="grid-container" hidden></div>
+      </main>
+    </div>
+
+    <!-- Bottom Reader Footer Navigation Bar -->
+    <footer class="reader-footer" aria-label="شريط التنقل السريع بين الصفحات">
+      <div class="footer-nav-buttons">
+        <button id="first-page-btn" class="icon-btn compact" type="button" title="الصفحة الأولى (Home)" aria-label="الصفحة الأولى">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <path d="m7 6 6 6-6 6M17 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="prev-page-btn" class="nav-pill-btn" type="button" title="الصفحة السابقة">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>السابقة</span>
+        </button>
+      </div>
+
+      <div class="scrubber-wrap">
+        <form id="jump-form" class="page-jump-form" aria-label="الانتقال إلى رقم صفحة">
+          <label for="page-jump-input" class="sr-only">رقم الصفحة</label>
+          <span>صفحة</span>
+          <input id="page-jump-input" class="jump-input" type="number" min="1" max="52" value="1" inputmode="numeric">
+          <span id="total-pages-label">من 52</span>
+        </form>
+
+        <div class="range-box">
+          <input
+            id="page-scrubber"
+            class="page-scrubber"
+            type="range"
+            min="1"
+            max="52"
+            value="1"
+            aria-label="شريط تمرير الصفحات"
+          >
+          <div id="scrubber-tooltip" class="scrubber-tooltip" hidden></div>
+        </div>
+      </div>
+
+      <div class="footer-nav-buttons">
+        <button id="next-page-btn" class="nav-pill-btn" type="button" title="الصفحة التالية">
+          <span>التالية</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <path d="m15 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="last-page-btn" class="icon-btn compact" type="button" title="الصفحة الأخيرة (End)" aria-label="الصفحة الأخيرة">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <path d="m17 6-6 6 6 6M7 6v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="fullscreen-btn" class="icon-btn compact" type="button" title="ملء الشاشة (F)" aria-label="ملء الشاشة">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon">
+            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Export PDF Dialog -->
+  <dialog id="export-dialog" class="modal-dialog" aria-labelledby="export-dialog-title">
+    <form method="dialog" class="modal-card" id="export-form">
+      <div class="modal-header">
+        <div>
+          <h2 id="export-dialog-title">تصدير الكتاب كملف PDF</h2>
+          <p class="modal-subtitle">يتم تضمين الصور الأصلية العمودية بدقتها الكاملة مع ترقيم الصفحات أسفل كل صفحة.</p>
+        </div>
+        <button type="button" id="close-export-btn" class="icon-btn compact" aria-label="إغلاق نافذة التصدير">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-group">
+          <label class="field-label" for="export-size">حجم صفحات ملف PDF</label>
+          <select id="export-size" class="select-input">
+            <option value="a4" selected>A4 عمودي قياسي (مناسب للطباعة مع الحفاظ على التناسب الأصلي)</option>
+            <option value="match">مطابق لأبعاد الصور العمودية (3:4 مع شريط رقم الصفحة بالأسفل)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="export-numbering">تنسيق ترقيم الصفحات أسفل كل صفحة</label>
+          <select id="export-numbering" class="select-input">
+            <option value="sequential" selected>ترقيم متسلسل للكتاب (صفحة 1 من 52 ...)</option>
+            <option value="both">متسلسل + الإشارة لرقم صفحة الدفتر عند الاختلاف</option>
+            <option value="original">ترقيم الدفتر الأصلي (1–19، 23–55)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">نطاق الصفحات المطلوب تصديرها</span>
+          <div class="radio-row">
+            <label class="radio-chip">
+              <input type="radio" name="export-range" value="all" checked>
+              <span>جميع الصفحات (1 – 52)</span>
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="export-range" value="current">
+              <span>الصفحة الحالية فقط (<span id="export-current-num">1</span>)</span>
+            </label>
+            <label class="radio-chip">
+              <input type="radio" name="export-range" value="custom">
+              <span>نطاق مخصص</span>
+            </label>
+          </div>
+          <div id="custom-range-inputs" class="custom-range" hidden>
+            <label>من صفحة <input id="export-from" type="number" min="1" max="52" value="1" class="jump-input"></label>
+            <label>إلى صفحة <input id="export-to" type="number" min="1" max="52" value="52" class="jump-input"></label>
+          </div>
+        </div>
+
+        <div id="export-progress-box" class="progress-box" hidden>
+          <div class="progress-top">
+            <span id="export-status-text">جارٍ تجهيز الملف...</span>
+            <span id="export-percent-text">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="export-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="export-error-box" class="error-box" hidden role="alert"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="print-fallback-btn" type="button" class="secondary-btn">طباعة المتصفح</button>
+        <div class="modal-footer-right">
+          <button id="cancel-export-btn" type="button" class="secondary-btn">إلغاء</button>
+          <button id="start-export-btn" type="button" class="primary-btn">
+            <span>بدء التصدير وتحميل PDF</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Keyboard Shortcuts & Info Dialog -->
+  <dialog id="help-dialog" class="modal-dialog" aria-labelledby="help-dialog-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="help-dialog-title">دليل الاختصارات ومعلومات الكتاب</h2>
+        <button type="button" id="close-help-btn" class="icon-btn compact" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <ul class="shortcut-list">
+          <li><kbd>←</kbd> أو <kbd>مسافة</kbd><span>الانتقال إلى الصفحة التالية</span></li>
+          <li><kbd>→</kbd><span>العودة إلى الصفحة السابقة</span></li>
+          <li><kbd>Home</kbd> / <kbd>End</kbd><span>أول صفحة / آخر صفحة</span></li>
+          <li><kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd><span>تكبير / تصغير / إعادة ضبط</span></li>
+          <li><kbd>1</kbd> – <kbd>4</kbd><span>التبديل بين أوضاع العرض (صفحة، صفحتان، عمودي، شبكة)</span></li>
+          <li><kbd>I</kbd><span>فتح أو إغلاق الفهرس</span></li>
+          <li><kbd>B</kbd><span>إضافة علامة مرجعية للصفحة</span></li>
+          <li><kbd>D</kbd><span>تبديل الوضع الليلي / النهاري</span></li>
+          <li><kbd>F</kbd><span>ملء الشاشة</span></li>
+        </ul>
+        <p class="help-note" id="help-missing-note"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Print-only Container (populated cleanly when printing) -->
+  <section id="print-container" class="print-only" aria-hidden="true"></section>
+
+  <script src="assets/vendor/pdf-lib.min.js"></script>
+  <script src="book-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
